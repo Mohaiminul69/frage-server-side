@@ -6,6 +6,9 @@ import {
 } from "./middleware/error.middleware.js";
 import perfumeRoutes from "./modules/perfume/perfume.route.js";
 import orderRoutes from "./modules/order/order.route.js";
+import reviewRoutes, {
+  perfumeReviewRoutes,
+} from "./modules/review/review.route.js";
 
 const app: Express = express();
 
@@ -16,8 +19,10 @@ app.get("/", (_req: Request, res: Response) => {
   res.send("Frage API is running");
 });
 
+app.use("/api/v1/perfumes/:id/reviews", perfumeReviewRoutes);
 app.use("/api/v1/perfumes", perfumeRoutes);
 app.use("/api/v1/orders", orderRoutes);
+app.use("/api/v1/reviews", reviewRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
