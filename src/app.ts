@@ -9,6 +9,7 @@ import orderRoutes from "./modules/order/order.route.js";
 import reviewRoutes, {
   perfumeReviewRoutes,
 } from "./modules/review/review.route.js";
+import userRoutes from "./modules/user/user.route.js";
 
 const app: Express = express();
 
@@ -23,6 +24,7 @@ app.use("/api/v1/perfumes/:id/reviews", perfumeReviewRoutes);
 app.use("/api/v1/perfumes", perfumeRoutes);
 app.use("/api/v1/orders", orderRoutes);
 app.use("/api/v1/reviews", reviewRoutes);
+app.use("/api/v1/users", userRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
