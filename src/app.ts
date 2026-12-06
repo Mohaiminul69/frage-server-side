@@ -4,6 +4,7 @@ import {
   errorHandler,
   notFoundHandler,
 } from "./middleware/error.middleware.js";
+import perfumeRoutes from "./modules/perfume/perfume.route.js";
 
 const app: Express = express();
 
@@ -14,8 +15,7 @@ app.get("/", (_req: Request, res: Response) => {
   res.send("Frage API is running");
 });
 
-// Feature routes are mounted here as each module is added, e.g.
-// app.use("/api/v1/perfumes", perfumeRoutes);
+app.use("/api/v1/perfumes", perfumeRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
