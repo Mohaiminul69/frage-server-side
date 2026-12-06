@@ -5,6 +5,7 @@ import {
   notFoundHandler,
 } from "./middleware/error.middleware.js";
 import perfumeRoutes from "./modules/perfume/perfume.route.js";
+import orderRoutes from "./modules/order/order.route.js";
 
 const app: Express = express();
 
@@ -16,6 +17,7 @@ app.get("/", (_req: Request, res: Response) => {
 });
 
 app.use("/api/v1/perfumes", perfumeRoutes);
+app.use("/api/v1/orders", orderRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
